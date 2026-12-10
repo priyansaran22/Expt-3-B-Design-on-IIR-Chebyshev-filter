@@ -14,7 +14,7 @@ clc ; close ; wp=input('Enter the pass band frequency (Radians )= ' ); ws=input(
 
 
 # OUTPUT: 
-<img width="762" height="412" alt="image" src="https://github.com/user-attachments/assets/38bc5c03-504c-457d-93c4-d7d027434ab2" />
+<img width="1280" height="1055" alt="WhatsApp Image 2026-12-10 at 8 43 48 AM" src="https://github.com/user-attachments/assets/5ca54094-5825-4a23-b03d-4581b1888fc6" />
 
 
 # RESULT: 
