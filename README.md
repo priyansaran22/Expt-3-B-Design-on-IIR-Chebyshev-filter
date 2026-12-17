@@ -10,7 +10,27 @@ PC installed with SCILAB.
 
 # PROGRAM: 
 
-clc ; close ; wp=input('Enter the pass band frequency (Radians )= ' ); ws=input('Enter the stop band frequency (Radians )= ' ); alphap=input( ' Enter the pass band attenuation (dB)=' ); alphas=input( ' Enter the stop band attenuation(dB)=' ); T=input('Enter the Value of sampling Time='); //Pre warping- Bilinear Transformation omegap=(2/T)*tan(wp/2); disp(omegap,'omegap='); omegas=(2/T)*tan(ws/2); disp(omegas,'omegas='); //Order of the filter N=acosh(sqrt(((10^(0.1*alphas))-1)/((10^(0.1*alphap))-1)))/(acosh(omegas/omegap)); disp(N,'N='); N=ceil(N); disp(N,'Round off value of N='); //Cut off frequency omegac=omegap/(((10^(0.1*alphap)) -1)^(1/(2* N))); disp(omegac,'omegac='); Epsilon = sqrt ((10^(0.1*alphap))-1); disp(Epsilon,'Epsilon='); [pols ,gn] = zpch1(N, Epsilon,omegap ); disp(gn,'Gain'); disp(pols,'Poles'); hs=poly(gn,'s','coeff')/real(poly(pols,'s')); disp(hs,'Analog Low pass Chebyshev Filter Transfer function'); z=poly(0,'z');//Defining variable z Hz=horner(hs,(2/ T)*((z -1)/(z+1)))// Bilinear Transformation disp(Hz,'Digital LPF Transfer function H(Z)='); HW=frmag(Hz,512); // Frequency response w=0:%pi/511:%pi ; plot(w/%pi,abs(HW)); xlabel(' Normalized Digital Frequency w'); ylabel('Magnitude '); title(' Frequency Response of Chebyshev IIR LPF'); 
+clc; clear; clf;
+
+wp = input("Enter the pass band frequency (Radians) = "); ws = input("Enter the stop band frequency (Radians) = "); ap = input("Enter the pass band attenuation (dB) = "); as = input("Enter the stop band attenuation (dB) = "); T = input("Enter the Value of sampling Time = ");
+
+omegap = (2 / T) * tan(wp / 2); omegas = (2 / T) * tan(ws / 2); disp(omegap, "omegap = "); disp(omegas, "omegas = ");
+
+num_N = acosh(sqrt((10^(0.1 * as) - 1) / (10^(0.1 * ap) - 1))); den_N = acosh(omegas / omegap); N = num_N / den_N; disp(N, "N = ");
+
+N = ceil(N); disp(N, "Round off value of N = ");
+
+omegac = omegap / ((10^(0.1 * ap) - 1)^(1 / (2 * N))); disp(omegac, "omegac = ");
+
+epsilon = sqrt(10^(0.1 * ap) - 1); disp(epsilon, "Epsilon = ");
+
+[pols, gain] = zpch1(N, epsilon, omegac); disp(gain, "Gain"); disp(pols, "Poles");
+
+s = poly(0, 's'); Hs = gain / real(poly(pols, 's')); disp(Hs, "Analog Low Pass Chebyshev Filter Transfer Function");
+
+z = poly(0, 'z'); Hz = horner(Hs, (2 / T) * ((z - 1) / (z + 1))); disp(Hz, "Digital LPF Transfer Function H(Z) = ");
+
+[Hw, w] = frmag(Hz, 512); plot(2 * w, abs(Hw)); xgrid(); xtitle("Frequency Response of Chebyshev IIR LPF", "Normalized Digital Frequency w", "Magnitude");
 
 # CALCULATION :
 <img width="828" height="1280" alt="image" src="https://github.com/user-attachments/assets/db0f4b57-2eb7-428e-af1f-8eca6b73a6c6" />
